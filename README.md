@@ -101,7 +101,7 @@ To see a signal, open a third terminal with `nc localhost 9090` and leave it idl
 |Cluster mode: leader election for availability, no replication|Experimental|
 |Random signal propagation slot|Planned|
 
-More info in [Ghoti overview])(https://ghoti.miocevic.com/docs/)
+More info in [Ghoti overview](https://ghoti.miocevic.com/docs/)
 
 ## Documentation
 
