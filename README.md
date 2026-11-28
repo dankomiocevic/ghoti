@@ -44,8 +44,8 @@ The [full report](https://github.com/dankomiocevic/ghoti-bench/blob/main/RESULTS
 Download a release, shown here for Linux on x86-64. For other platforms, pick the matching archive on the [releases page](https://github.com/dankomiocevic/ghoti/releases), or see [Installation](#installation).
 
 ```sh
-curl -LO https://github.com/dankomiocevic/ghoti/releases/download/v0.3.0/ghoti_0.3.0_linux_amd64.tar.gz
-tar -xzf ghoti_0.3.0_linux_amd64.tar.gz
+curl -LO https://github.com/dankomiocevic/ghoti/releases/download/v0.4.0/ghoti_0.4.0_linux_amd64.tar.gz
+tar -xzf ghoti_0.4.0_linux_amd64.tar.gz
 ```
 
 Ghoti needs a `config.yaml` in the current directory, in `$HOME/.ghoti` or in `/etc/ghoti`, or a file passed with `--config`. Create one with four slots:
@@ -121,8 +121,8 @@ To study how distributed coordination breaks, the [cluster failure scenarios](cl
 Every release on the [releases page](https://github.com/dankomiocevic/ghoti/releases) has one archive per platform, `ghoti_<version>_<os>_<arch>.tar.gz` for Linux and macOS and `ghoti_<version>_windows_<arch>.zip` for Windows. The archive has the `ghoti` binary at its root together with the README, the license and the changelog.
 
 ```sh
-curl -LO https://github.com/dankomiocevic/ghoti/releases/download/v0.3.0/ghoti_0.3.0_linux_amd64.tar.gz
-tar -xzf ghoti_0.3.0_linux_amd64.tar.gz
+curl -LO https://github.com/dankomiocevic/ghoti/releases/download/v0.4.0/ghoti_0.4.0_linux_amd64.tar.gz
+tar -xzf ghoti_0.4.0_linux_amd64.tar.gz
 ./ghoti version
 ```
 
@@ -134,7 +134,7 @@ go install github.com/dankomiocevic/ghoti/cmd/ghoti@latest
 
 ### Docker
 
-Releases after v0.3.0 also publish an image for `linux/amd64` and `linux/arm64` to the GitHub Container Registry. It comes with the four slots of the [quick start](#quick-start), so it answers right away:
+Starting with v0.4.0, every release also publishes an image for `linux/amd64` and `linux/arm64` to the GitHub Container Registry. It comes with the four slots of the [quick start](#quick-start), so it answers right away:
 
 ```sh
 docker run --rm -p 9090:9090 ghcr.io/dankomiocevic/ghoti

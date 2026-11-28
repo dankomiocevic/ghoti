@@ -9,6 +9,8 @@ to exist before the tag is pushed. The Release workflow fails otherwise.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-28
+
 ### Added
 
 - A `--config` flag to set the path of the configuration file, for example
@@ -20,6 +22,12 @@ to exist before the tag is pushed. The Release workflow fails otherwise.
   interfaces, logs JSON and comes with the quick start slots, mount a file
   over `/etc/ghoti/config.yaml` to replace them. `make docker` builds it
   locally.
+
+### Changed
+
+- Updated the Go dependencies, among them `prometheus/client_golang` 1.25.0,
+  `prometheus/common` 0.74.0, `spf13/cobra` 1.10.2 and `spf13/viper` 1.21.0.
+  Dependabot now proposes these updates every week.
 
 ## [0.3.0] - 2026-10-04
 
@@ -106,6 +114,8 @@ to exist before the tag is pushed. The Release workflow fails otherwise.
 
 First release.
 
-[Unreleased]: https://github.com/dankomiocevic/ghoti/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/dankomiocevic/ghoti/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/dankomiocevic/ghoti/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/dankomiocevic/ghoti/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/dankomiocevic/ghoti/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/dankomiocevic/ghoti/releases/tag/v0.1.0
