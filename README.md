@@ -100,7 +100,6 @@ To see a signal, open a third terminal with `nc localhost 9090` and leave it idl
 |Prometheus metrics endpoint, connection limits|Implemented|
 |Cluster mode: leader election for availability, no replication|Experimental|
 |Random signal propagation slot|Planned|
-|Docker image for `linux/amd64` and `linux/arm64`|Implemented, from the release after v0.3.0|
 
 More info in [Ghoti overview])(https://ghoti.miocevic.com/docs/)
 
