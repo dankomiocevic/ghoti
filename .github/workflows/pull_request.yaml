@@ -55,3 +55,25 @@ jobs:
           verbose: true
           token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: true
+
+  # Builds the image from the Dockerfile the same way the Release workflow
+  # does, and checks that it starts, listens outside the container and reads
+  # both the default and a mounted configuration.
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v3.5.2
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: './go.mod'
+          cache-dependency-path: './go.sum'
+          check-latest: true
+
+      - name: Build image
+        run: make docker DOCKER_ARCH=amd64 DOCKER_IMAGE=ghoti:ci
+
+      - name: Smoke test
+        run: ./scripts/docker-smoke.sh ghoti:ci

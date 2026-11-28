@@ -48,6 +48,24 @@ install: ## Install Ghoti within $GO_BIN. Ensure that $GO_BIN is available on th
 	${call print, "Installing Ghoti binary within ${GO_BIN}"}
 	@go install -v "$(CURDIR)/cmd/${BINARY_NAME}"
 
+# The image is assembled from a binary built outside Docker, the same way the
+# Release workflow does it. The context mirrors the one GoReleaser creates:
+# the binary under linux/<arch>/ and docker/config.yaml.
+DOCKER_IMAGE ?= ghoti:dev
+DOCKER_ARCH ?= $(shell go env GOARCH)
+DOCKER_CONTEXT = $(BUILD_DIR)/docker
+
+.PHONY: docker
+
+docker: ## Build a local Docker image for linux/$DOCKER_ARCH, tagged $DOCKER_IMAGE (default ghoti:dev). Usage `make docker DOCKER_ARCH=amd64`
+	${call print, "Building Docker image ${DOCKER_IMAGE} for linux/${DOCKER_ARCH}"}
+	@rm -rf "${DOCKER_CONTEXT}"
+	@mkdir -p "${DOCKER_CONTEXT}/linux/${DOCKER_ARCH}" "${DOCKER_CONTEXT}/docker"
+	@CGO_ENABLED=0 GOOS=linux GOARCH=${DOCKER_ARCH} go build -trimpath -ldflags "-s -w" -o "${DOCKER_CONTEXT}/linux/${DOCKER_ARCH}/${BINARY_NAME}" "$(CURDIR)/cmd/ghoti"
+	@cp docker/config.yaml "${DOCKER_CONTEXT}/docker/config.yaml"
+	@# TARGETPLATFORM is set by BuildKit, the legacy builder leaves it empty.
+	@docker build --platform "linux/${DOCKER_ARCH}" --build-arg "TARGETPLATFORM=linux/${DOCKER_ARCH}" -f Dockerfile -t "${DOCKER_IMAGE}" "${DOCKER_CONTEXT}"
+
 #-----------------------------------------------------------------------------------------------------------------------
 # Checks
 #-----------------------------------------------------------------------------------------------------------------------
