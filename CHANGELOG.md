@@ -15,6 +15,11 @@ to exist before the tag is pushed. The Release workflow fails otherwise.
   `ghoti run --config /srv/ghoti/prod.yaml`. When it is set, the default
   locations (`/etc/ghoti`, `$HOME/.ghoti` and the current directory) are not
   searched, so a wrong path fails at start-up instead of loading another file.
+- A Docker image for `linux/amd64` and `linux/arm64`, published to
+  `ghcr.io/dankomiocevic/ghoti` with every release. It listens on all
+  interfaces, logs JSON and comes with the quick start slots, mount a file
+  over `/etc/ghoti/config.yaml` to replace them. `make docker` builds it
+  locally.
 
 ## [0.3.0] - 2026-10-04
 

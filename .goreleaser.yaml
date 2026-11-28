@@ -72,6 +72,33 @@ sboms:
       - --output
       - spdx-json=${document}
 
+# Multi-platform image on the GitHub Container Registry, built from the
+# Dockerfile at the root with the binaries of this release. The image is
+# pushed while the release is still a draft, so it is public before the
+# release is. Pre-releases do not move the latest tag.
+dockers_v2:
+  - id: image
+    dockerfile: Dockerfile
+    images:
+      - ghcr.io/dankomiocevic/ghoti
+    tags:
+      - "{{ .Version }}"
+      - "{{ if not .Prerelease }}latest{{ end }}"
+    platforms:
+      - linux/amd64
+      - linux/arm64
+    extra_files:
+      - docker/config.yaml
+    labels:
+      org.opencontainers.image.title: ghoti
+      org.opencontainers.image.description: Shared rate limits, leases, counters and signals in one small server
+      org.opencontainers.image.source: https://github.com/dankomiocevic/ghoti
+      org.opencontainers.image.url: https://ghoti.miocevic.com
+      org.opencontainers.image.licenses: Apache-2.0
+      org.opencontainers.image.version: "{{ .Version }}"
+      org.opencontainers.image.revision: "{{ .FullCommit }}"
+      org.opencontainers.image.created: "{{ .CommitDate }}"
+
 # Keyless signature of the checksums file with Sigstore. The certificate is
 # issued to the workflow identity, so there is no private key to keep. cosign
 # v3 writes the signature, the certificate and the transparency log entry to a

@@ -100,7 +100,6 @@ To see a signal, open a third terminal with `nc localhost 9090` and leave it idl
 |Prometheus metrics endpoint, connection limits|Implemented|
 |Cluster mode: leader election for availability, no replication|Experimental|
 |Random signal propagation slot|Planned|
-|Docker image|Planned|
 
 More info in [Ghoti overview](https://ghoti.miocevic.com/docs/)
 
@@ -132,6 +131,24 @@ Building from source needs the Go version listed in `go.mod`:
 ```sh
 go install github.com/dankomiocevic/ghoti/cmd/ghoti@latest
 ```
+
+### Docker
+
+Releases after v0.3.0 also publish an image for `linux/amd64` and `linux/arm64` to the GitHub Container Registry. It comes with the four slots of the [quick start](#quick-start), so it answers right away:
+
+```sh
+docker run --rm -p 9090:9090 ghcr.io/dankomiocevic/ghoti
+```
+
+The image is configured for containers:
+
+- **Slots come from a mounted file.** Mount your configuration over `/etc/ghoti/config.yaml`, in Kubernetes from a ConfigMap. Slots can only be configured in the file. `docker run -p 9090:9090 -v ./config.yaml:/etc/ghoti/config.yaml:ro ghcr.io/dankomiocevic/ghoti`
+- **Other settings can come from the environment.** Any `GHOTI_*` variable overrides the file, so credentials like `GHOTI_CLUSTER_PASS` can come from a Docker or Kubernetes secret instead of the ConfigMap.
+- **It listens on all interfaces.** The image sets `GHOTI_ADDR=:9090`. The server default, `localhost:9090`, cannot be reached from outside a container.
+- **Logs are JSON.** The image sets `GHOTI_LOG_FORMAT=json`. Set it to `text` to read them by hand.
+- **There is no shell.** The image is distroless and runs as a non-root user, so a Docker `HEALTHCHECK` command cannot run inside it. Use a TCP check on port 9090, like a Kubernetes `tcpSocket` probe.
+
+A restart clears every slot, and Docker and Kubernetes restart containers on their own. Run a single replica unless you use [cluster mode](cluster.md). `make docker` builds the image locally as `ghoti:dev`.
 
 More info on [Getting started](https://ghoti.miocevic.com/docs/getting-started/).
 

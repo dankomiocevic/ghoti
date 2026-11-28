@@ -1,0 +1,15 @@
+# Default configuration of the Docker image, the same slots as the quick start
+# in the README. Replace it by mounting your own file at
+# /etc/ghoti/config.yaml. Slots can only be configured in this file, the other
+# settings can also come from GHOTI_* environment variables.
+slot_000:
+  kind: simple_memory
+slot_001:
+  kind: atomic
+slot_002:
+  kind: token_bucket
+  bucket_size: 2
+  refresh_rate: 2
+  period: minute
+slot_003:
+  kind: broadcast
