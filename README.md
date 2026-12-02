@@ -7,7 +7,7 @@
 
 **How much of your code exists only to make your servers agree with each other?**
 
-Shared rate limits, a single active worker, counters, "deploy now" signals: Ghoti keeps that state in one small server you can talk to with `nc`. It serves over 134,000 reads per second on a 2-core t4g.micro, and forgets everything on restart, by design.
+Shared rate limits, a single active worker, counters, "deploy now" signals: Ghoti keeps that state in one small server you can talk to with `nc`. It serves over 13,000 reads per second on a 2-core t4g.micro held to its 10% CPU baseline, and forgets everything on restart, by design.
 
 Examples and the full documentation are at [ghoti.miocevic.com](https://ghoti.miocevic.com).
 
@@ -22,20 +22,23 @@ There are also a [simple memory](reference/configuration.md#simple-memory-slot) 
 
 ## Performance
 
-Ghoti v0.3.0 benchmarked with [ghoti-bench](https://github.com/dankomiocevic/ghoti-bench), reading a 36-byte value from a simple memory slot:
+Ghoti v0.4.0 benchmarked with [ghoti-bench](https://github.com/dankomiocevic/ghoti-bench), reading a 36-byte value from a simple memory slot:
 
 |Connections|Requests per second|p50|p99|p99.9|Server CPU|
 |--:|--:|--:|--:|--:|--:|
-|1|3,359|0.290 ms|0.372 ms|0.597 ms|6%|
-|100|134,343|0.600 ms|3.541 ms|7.123 ms|82%|
-|1,000|112,647|8.376 ms|18.694 ms|26.231 ms|89%|
+|1|2,002|0.313 ms|0.442 ms|36.504 ms|4.1%|
+|100|13,221|0.626 ms|77.660 ms|81.592 ms|10.5%|
+|1,000|9,747|82.379 ms|238.551 ms|320.864 ms|10.3%|
 
-- **Hardware.** The server is an AWS t4g.micro (2 Graviton2 cores, 1 GiB). The load comes from a c7g.xlarge in the same subnet in us-west-2.
-- **Workload.** Every connection stays open and keeps exactly one request in flight, as the protocol requires. The 100 and 1,000 connection rows are the median of 3 runs of 5 minutes each.
-- **What the latency includes.** Latency is the round trip measured on the client, including the network between the two instances. Ghoti's own histogram, which excludes the network, averages 7.6 µs per memory read.
-- **1,000 connections.** At 1,000 connections the server CPU is close to saturated, so most of the latency is time spent waiting for a turn.
-- **Other slot kinds.** Atomic counters and token buckets sustain the same load, even when every connection uses the same slot: 127,594 to 139,552 requests per second at 100 connections, and 110,026 to 113,173 at 1,000.
-- **Correctness.** All 21 runs finished with no errors, and every counter and token bucket returned exactly what it should have.
+- **Hardware.** The server is an AWS t4g.micro (2 Graviton2 cores, 1 GiB) in standard CPU credit mode. The load comes from a c7g.xlarge in the same subnet in us-west-2.
+- **Sustained, not a burst.** A t4g.micro in standard mode only gets 10% of each core once its few CPU credits are spent. The server was held at that baseline for every measured second, so these are the numbers it can keep up all day for its normal price. Throughput stayed flat for the whole 30 minutes of every run.
+- **Workload.** Every connection stays open and keeps exactly one request in flight, as the protocol requires. Every row is one run of 30 minutes, after a 30 second warm-up that is not counted.
+- **What the latency includes.** Latency is the round trip measured on the client, including the network between the two instances. Ghoti's own histogram, which excludes the network, handles 99.54% of memory reads in under 50 µs.
+- **The slowest requests.** The CPU cap pauses the server for short stretches, and a request that arrives during one waits for it to end. That is why about 1 request in 100 takes close to 80 ms at 100 connections, while the median stays at 0.6 ms.
+- **1,000 connections.** At 1,000 connections the server is at its CPU limit, so most of the latency is time spent waiting for a turn: 1,000 clients sharing 9,747 requests per second wait about 103 ms each, which matches the measured average of 102.6 ms.
+- **Atomic counters.** A counter that every connection shares sustains the same load as a memory read: 13,600 increments per second at 100 connections.
+- **Correctness.** The 6 runs in the full report finished with no errors over 80,013,127 requests, and every counter held exactly the increments it had to. One more run, a shared counter with 1,000 connections, had 1 request time out out of 17,666,657, so it is not included while it is investigated.
+- **Earlier numbers.** Previous versions of this README reported over 134,000 reads per second for v0.3.0. Those runs used unlimited CPU credits, which let the t4g.micro burst at full speed for the whole run, something it cannot sustain without paying for surplus credits.
 
 The [full report](https://github.com/dankomiocevic/ghoti-bench/blob/main/RESULTS.md) has every scenario, the correctness checks and the commands to reproduce the runs. Expect a different round trip on other networks; the time Ghoti spends inside the server does not depend on the network.
 
