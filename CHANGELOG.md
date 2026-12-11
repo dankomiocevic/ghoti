@@ -9,6 +9,11 @@ to exist before the tag is pushed. The Release workflow fails otherwise.
 
 ## [Unreleased]
 
+### Changed
+
+- Ghoti is now built with Go 1.27.5, which brings the fixes from the Go
+  1.27.2 to 1.27.5 point releases.
+
 ## [0.4.0] - 2026-11-28
 
 ### Added
