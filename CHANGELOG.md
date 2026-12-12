@@ -9,10 +9,13 @@ to exist before the tag is pushed. The Release workflow fails otherwise.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-12
+
 ### Changed
 
 - Ghoti is now built with Go 1.27.5, which brings the fixes from the Go
   1.27.2 to 1.27.5 point releases.
+- Updated `spf13/afero` to 1.16.1.
 
 ## [0.4.0] - 2026-11-28
 
@@ -119,7 +122,8 @@ to exist before the tag is pushed. The Release workflow fails otherwise.
 
 First release.
 
-[Unreleased]: https://github.com/dankomiocevic/ghoti/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/dankomiocevic/ghoti/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/dankomiocevic/ghoti/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/dankomiocevic/ghoti/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/dankomiocevic/ghoti/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/dankomiocevic/ghoti/compare/v0.1.0...v0.2.0

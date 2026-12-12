@@ -47,8 +47,8 @@ The [full report](https://github.com/dankomiocevic/ghoti-bench/blob/main/RESULTS
 Download a release, shown here for Linux on x86-64. For other platforms, pick the matching archive on the [releases page](https://github.com/dankomiocevic/ghoti/releases), or see [Installation](#installation).
 
 ```sh
-curl -LO https://github.com/dankomiocevic/ghoti/releases/download/v0.4.0/ghoti_0.4.0_linux_amd64.tar.gz
-tar -xzf ghoti_0.4.0_linux_amd64.tar.gz
+curl -LO https://github.com/dankomiocevic/ghoti/releases/download/v0.4.1/ghoti_0.4.1_linux_amd64.tar.gz
+tar -xzf ghoti_0.4.1_linux_amd64.tar.gz
 ```
 
 Ghoti needs a `config.yaml` in the current directory, in `$HOME/.ghoti` or in `/etc/ghoti`, or a file passed with `--config`. Create one with four slots:
@@ -124,8 +124,8 @@ To study how distributed coordination breaks, the [cluster failure scenarios](cl
 Every release on the [releases page](https://github.com/dankomiocevic/ghoti/releases) has one archive per platform, `ghoti_<version>_<os>_<arch>.tar.gz` for Linux and macOS and `ghoti_<version>_windows_<arch>.zip` for Windows. The archive has the `ghoti` binary at its root together with the README, the license and the changelog.
 
 ```sh
-curl -LO https://github.com/dankomiocevic/ghoti/releases/download/v0.4.0/ghoti_0.4.0_linux_amd64.tar.gz
-tar -xzf ghoti_0.4.0_linux_amd64.tar.gz
+curl -LO https://github.com/dankomiocevic/ghoti/releases/download/v0.4.1/ghoti_0.4.1_linux_amd64.tar.gz
+tar -xzf ghoti_0.4.1_linux_amd64.tar.gz
 ./ghoti version
 ```
 
